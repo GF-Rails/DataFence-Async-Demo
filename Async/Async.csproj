@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+	<OutputType>Exe</OutputType>
+	<TargetFramework>net8.0</TargetFramework>
+	<Version>1.1.7</Version>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+	<PackageReference Include="DataFenceAgentShield" Version="1.1.7" />
+	<PackageReference Include="DataFenceGuardrails" Version="1.1.7" />
+	<PackageReference Include="DataFenceOutputGuard" Version="1.1.7" />
+	<PackageReference Include="DataFenceRagGuard" Version="1.1.7" />
+	<PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.2" />
+	<PackageReference Include="Microsoft.SqlServer.TransactSql.ScriptDom" Version="161.8901.0" />
+	<PackageReference Include="System.Management" Version="10.0.13" />
+  </ItemGroup>
+</Project>
