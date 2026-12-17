@@ -92,11 +92,9 @@ public class ArticleDemo : ArticleSupport
 
     private void Setup()
     {
-        var folder = new DirectoryInfo(AppContext.BaseDirectory);
-        while (folder != null && !File.Exists(Path.Combine(folder.FullName, "Async.sln")))
-            folder = folder.Parent;
-        var logFolder = folder?.FullName
-            ?? throw new DirectoryNotFoundException("Could not find Async.sln in the application folder or its parent folders.");
+        var logFolder = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, @"..\..\..\.."));
+        if (!File.Exists(Path.Combine(logFolder, "Async.sln")))
+            throw new DirectoryNotFoundException($"Could not find Async.sln in {logFolder}.");
 
         var ragLog   = new DataFence.RagGuard.AuditLog(Path.Combine(logFolder, "rag.log"), tamperEvident: true);
         var guardLog = new DataFence.Guardrails.AuditLog(Path.Combine(logFolder, "guard.log"), tamperEvident: true);
